@@ -1,0 +1,37 @@
+appId: ai.djin.sylphy
+productName: Sylphy
+artifactName: Sylphy.exe
+asar: true
+compression: normal
+directories:
+  output: release/sylphy
+files:
+  - out/**/*
+  - package.json
+extraResources:
+  - from: assets/djin-ai-icon.png
+    to: assets/djin-ai-icon.png
+  - from: .local-inference/qwen3-1.7b-q4_k_m.gguf
+    to: ai/model.gguf
+  - from: .local-inference/runtime-cpu
+    to: ai/runtime-cpu
+  - from: .local-inference/runtime-vulkan
+    to: ai/runtime-vulkan
+  - from: licenses
+    to: licenses
+win:
+  icon: assets/djin-ai-icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  installerIcon: assets/djin-ai-icon.ico
+  uninstallerIcon: assets/djin-ai-icon.ico
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Sylphy
+  runAfterFinish: true

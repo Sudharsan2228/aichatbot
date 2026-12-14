@@ -1,0 +1,40 @@
+{
+  "name": "djin-ai-companions",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./out/main/index.js",
+  "scripts": {
+    "postinstall": "electron-builder install-app-deps",
+    "dev:apollo": "cross-env DJIN_PRODUCT=apollo electron-vite dev --mode apollo",
+    "dev:sylphy": "cross-env DJIN_PRODUCT=sylphy electron-vite dev --mode sylphy",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json --composite false && tsc --noEmit -p tsconfig.web.json --composite false",
+    "eval:apollo": "node --experimental-strip-types benchmarks/run-local-conversation-eval.mjs",
+    "eval:apollo:completion": "node --experimental-strip-types benchmarks/run-response-completion-eval.mjs",
+    "build:apollo": "npm run typecheck && cross-env DJIN_PRODUCT=apollo electron-vite build --mode apollo",
+    "build:sylphy": "npm run typecheck && cross-env DJIN_PRODUCT=sylphy electron-vite build --mode sylphy",
+    "dist:apollo": "npm run build:apollo && electron-builder --config packaging/apollo.yml",
+    "dist:sylphy": "npm run build:sylphy && electron-builder --config packaging/sylphy.yml",
+    "preview": "electron-vite preview"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "cross-env": "^10.1.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
+  }
+}

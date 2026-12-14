@@ -1,0 +1,10 @@
+{
+  "modelId": "LiquidAI/LFM2.5-1.2B-Thinking-GGUF",
+  "filename": "LFM2.5-1.2B-Thinking-Q4_K_M.gguf",
+  "format": "GGUF",
+  "quantization": "Q4_K_M",
+  "bytes": 730899072,
+  "sha256": "4a1e1824f71091f368137b6966094461019f6af3a5aadd96033bee59fc9eaeea",
+  "runtime": "llama.cpp",
+  "runtimeBuild": "b13171"
+}

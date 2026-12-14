@@ -1,0 +1,13 @@
+{
+  "modelId": "Qwen/Qwen3-1.7B",
+  "filename": "qwen3-1.7b-q4_k_m.gguf",
+  "format": "GGUF",
+  "quantization": "Q4_K_M",
+  "bytes": 1282439264,
+  "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+  "sourceRepo": "ggml-org/Qwen3-1.7B-GGUF",
+  "sourceCommit": "daeb8e2d528a760970442092f6bf1e55c3b659eb",
+  "license": "Apache-2.0",
+  "runtime": "llama.cpp",
+  "runtimeBuild": "b13171"
+}

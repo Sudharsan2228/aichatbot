@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-13T20:22:02.089Z",
+  "app": "Apollo",
+  "model": "Qwen/Qwen3-1.7B",
+  "modelFile": ".local-inference/qwen3-1.7b-q4_k_m.gguf",
+  "quantization": "Q4_K_M",
+  "side": "vulkan",
+  "runtimeBuild": "b13171",
+  "serverPid": 34968,
+  "hardwareNote": "Record the output of nvidia-smi and Windows memory counters alongside these results; the suite itself does not attribute whole-system utilization to this process.",
+  "settings": {
+    "contextTokens": 4096,
+    "threads": 4,
+    "batchSize": 512,
+    "microBatchSize": 128,
+    "gpuLayers": -1,
+    "sampling": {
+      "nonThinking": {
+        "temperature": 0.7,
+        "topP": 0.8,
+        "topK": 20,
+        "minP": 0,
+        "presencePenalty": 1.5
+      },
+      "thinking": {
+        "temperature": 0.6,
+        "topP": 0.95,
+        "topK": 20,
+        "minP": 0,
+        "presencePenalty": 1.5
+      }
+    }
+  },
+  "modelLoadMs": 2153.1097,
+  "aggregate": {
+    "caseCount": 1,
+    "medianTimeToFirstVisibleTokenMs": 8381.49,
+    "p95TimeToFirstVisibleTokenMs": 8381.49,
+    "medianGenerationMs": 19000.291400000002,
+    "p95GenerationMs": 19000.291400000002,
+    "medianDecodeTokensPerSecond": 75.46,
+    "leakedThoughtCases": 0
+  },
+  "cases": [
+    {
+      "id": "academic-02",
+      "category": "academic",
+      "expected": "Detailed answer; consistent B-tree convention; actual insertion trace; pseudocode or numbered algorithm; complexity and applications.",
+      "promptTokens": 657,
+      "completionTokens": 1414,
+      "promptTokensPerSecond": 2449.14,
+      "decodeTokensPerSecond": 75.46,
+      "timeToFirstVisibleTokenMs": 8381.49,
+      "generationMs": 19000.291400000002,
+      "appVisibleLatencyMs": 19000.291400000002,
+      "reasoningMode": "thinking",
+      "reasoningBudgetTokens": null,
+      "maxAnswerTokens": 2200,
+      "leakedThoughtMarker": false,
+      "answer": "**B-Trees: Definition, Properties, Insertion Algorithm, and Example**  \n\n**1. Definition (3 marks)**  \nA B-tree is a self-balancing search tree designed to ensure logarithmic time complexity for insertions, deletions, and searches. It maintains balance through node splitting and merging, ensuring that the height of the tree remains proportional to the logarithm of the number of elements. Key characteristics include:  \n- **Node size**: Each node contains a sorted list of keys and pointers to child nodes.  \n- **Balance**: The tree is balanced such that no node has more than half its capacity filled (e.g., for order `m`, nodes can hold up to `2m - 1` keys).  \n\n**2. Properties (3 marks)**  \n- **Minimum Degree (`m`)**: A node must have at least `m` children (e.g., `m = 2` for a binary tree).  \n- **Node Capacity**: A node can hold up to `2m - 1` keys, ensuring the tree remains balanced.  \n- **Search**: Traverses the tree until a matching key is found or a leaf node is reached.  \n- **Insertion/Deletion**: Adjusts the tree by splitting nodes, merging siblings, or redistributing keys to maintain balance.  \n\n**3. Insertion Algorithm (5 marks)**  \n**Steps**:  \n1. **Locate the Leaf Node**: Traverse the tree to find the appropriate leaf node where the key should be inserted.  \n2. **Insert Key**: Add the key to the leaf node if space is available.  \n3. **Handle Underflow**: If the leaf node exceeds its capacity (`2m - 1` keys), split it into two nodes:  \n   - Split the node into two: left child (first `m` keys), right child (remaining `2m - 1 - m + 1` keys).  \n   - Promote the middle key to the parent node.  \n4. **Balance the Tree**: Recursively adjust the parent node if it becomes unbalanced (e.g., exceeds capacity).  \n\n**Example**:  \n- B-tree with order `m = 3` (max 5 keys per node).  \n- Insert `10` into a full node containing `[5, 7, 9]`.  \n- Split the node into `[5, 7]` and `[9, 10]`, promote `7` to the parent.  \n- The parent node now contains `[5, 7, 9]` and the new key `10` is in the right child.  \n\n**4. Insertion Algorithm Pseudocode (3 marks)**  \n```pseudocode\nfunction insert(key, node):\n    if node is a leaf:\n        if node has space (size < 2m - 1):\n            insert key into node\n        else:\n            split node into two: left = first m keys, right = remaining keys\n            promote middle key to parent\n            recursively adjust parent\n    else:\n        insert key into left child\n        adjust parent if needed\n```\n\n**5. Balance and Tree Height (2 marks)**  \n- B-trees ensure the tree height is `O(log n)` due to balancing.  \n- Splitting and merging nodes propagate changes up the tree, maintaining balance.  \n\n**6. Applications (1 mark)**  \n- Used in databases (e.g., MySQL, PostgreSQL) and file systems (e.g., Unix filesystems) for efficient large-scale data storage.  \n\n**7. Summary (1 mark)**  \nB-trees optimize performance for large datasets by balancing the tree and minimizing disk I/O. Their insertion algorithm ensures logarithmic time complexity through careful node management.  \n\n**Total: 14 marks**"
+    }
+  ]
+}
